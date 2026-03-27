@@ -1,0 +1,165 @@
+{
+  "teammate": "maint-data",
+  "epic_key": "CAMSRE-24432",
+  "account_ids": ["566161767908", "680833432085", "809167139867"],
+  "status": "complete",
+  "started_at": "2026-03-26T00:00:00Z",
+  "completed_at": "2026-03-26T00:30:00Z",
+  "services": [
+    {
+      "name": "elasticsearch",
+      "notes": "Two distinct deployment types exist: (1) Amazon OpenSearch Service (managed) domains named 'apim-*-opensearch' in all three accounts; (2) self-managed EC2 Elasticsearch nodes (prod-elasticsearch-*) in Production only. OpenSearch Service is the actively maintained path — confirmed via live AWS API. The self-managed EC2 cluster is a legacy component (AMIs baked 2022-08-04, instances launched 2024-03-18, m4.2xlarge) managed by the 'elksuite::elasticsearch' Puppet module; its exact ES version cannot be determined via read-only AWS API access (no SSM run-command, no network access to port 9200). Version references in hieradata (commented-out 'elasticversion: 1.4.4' in old node YAML files) suggest a very old lineage. For practical versioning purposes, OpenSearch Service is the authoritative data store and is fully auditable.",
+      "accounts": [
+        {
+          "account_id": "566161767908",
+          "account_name": "boomi-mashery-staging",
+          "deployment_type": "amazon_opensearch_service",
+          "domain_name": "apim-staging-opensearch",
+          "engine_type": "OpenSearch",
+          "current_version": "2.11",
+          "latest_version_aws": "3.5",
+          "instance_type": "m6g.2xlarge.search",
+          "instance_count": 3,
+          "warm_enabled": true,
+          "warm_nodes": 2,
+          "warm_type": "ultrawarm1.medium.elasticsearch",
+          "ebs_volume_gb": 1000,
+          "version_source": "aws opensearch describe-domain + terraform.tfvars (apim-sre-terraform-iac/AWS/566161767908/us-east-1/APIM-Datamart-US-East-1/Opensearch/terraform.tfvars)",
+          "terraform_cluster_version_confirmed": "2.11",
+          "behind_by": "2.11 vs 3.5 (latest AWS-managed OpenSearch)",
+          "self_managed_es_nodes": [],
+          "upgrade_risk": "medium",
+          "upgrade_notes": "Running OpenSearch 2.11, latest available in AWS OpenSearch Service is 3.5. Gap spans two major versions (2.x → 3.x). OpenSearch 3.x introduced breaking changes including removal of deprecated REST APIs and changes to index lifecycle management. Upgrade path requires planning: 2.11 → 2.latest → 3.x (two-step). No Cassandra found in this account. Self-managed EC2 elasticsearch instances: none."
+        },
+        {
+          "account_id": "680833432085",
+          "account_name": "boomi-mashery-saas-qa",
+          "deployment_type": "amazon_opensearch_service",
+          "domain_name": "apim-qa-opensearch",
+          "engine_type": "OpenSearch",
+          "current_version": "2.11",
+          "latest_version_aws": "3.5",
+          "instance_type": "m7g.xlarge.search",
+          "instance_count": 3,
+          "warm_enabled": true,
+          "warm_nodes": 2,
+          "warm_type": "ultrawarm1.medium.elasticsearch",
+          "ebs_volume_gb": 500,
+          "version_source": "aws opensearch describe-domain + terraform.tfvars (apim-sre-terraform-iac/AWS/680833432085/us-east-1/APIM-Datamart-US-East-1/Opensearch/terraform.tfvars)",
+          "terraform_cluster_version_confirmed": "2.11",
+          "behind_by": "2.11 vs 3.5 (latest AWS-managed OpenSearch)",
+          "self_managed_es_nodes": [],
+          "upgrade_risk": "medium",
+          "upgrade_notes": "Running OpenSearch 2.11, latest available in AWS OpenSearch Service is 3.5. Gap spans two major versions. QA is a good candidate to test the upgrade path first before Production. No Cassandra found in this account. Self-managed EC2 elasticsearch instances: none."
+        },
+        {
+          "account_id": "809167139867",
+          "account_name": "boomi-mashery-production",
+          "deployment_type": "amazon_opensearch_service_plus_self_managed_ec2",
+          "domain_name": "apim-opensearch",
+          "engine_type": "OpenSearch",
+          "current_version": "2.11",
+          "latest_version_aws": "3.5",
+          "instance_type": "c6g.8xlarge.search",
+          "instance_count": 4,
+          "warm_enabled": true,
+          "warm_nodes": 3,
+          "warm_type": "ultrawarm1.large.elasticsearch",
+          "ebs_volume_gb": 3070,
+          "custom_endpoint": "opensearch.mashery.com",
+          "version_source": "aws opensearch describe-domain + terraform.tfvars (apim-sre-terraform-iac/AWS/809167139867/us-east-1/APIM-Datamart-US-East-1/Opensearch/terraform.tfvars)",
+          "terraform_cluster_version_confirmed": "2.11",
+          "behind_by": "2.11 vs 3.5 (latest AWS-managed OpenSearch)",
+          "self_managed_es_nodes": [
+            {
+              "instance_id": "i-0d7059c9f5d3565f5",
+              "name": "prod-elasticsearch-us-east-1a-03.mashery.com",
+              "private_ip": "172.16.161.116",
+              "instance_type": "m4.2xlarge",
+              "launched": "2024-03-18T07:45:55Z",
+              "ami_id": "ami-0b48541c678c73f1f",
+              "ami_name": "prod-elasticsearch-us-east-1e-32.mashery.com_04082022",
+              "ami_created": "2022-08-04"
+            },
+            {
+              "instance_id": "i-01c67897f4fe3c666",
+              "name": "prod-elasticsearch-us-east-1b-01.mashery.com",
+              "private_ip": "172.16.163.178",
+              "instance_type": "m4.2xlarge",
+              "launched": "2024-03-18T09:23:04Z",
+              "ami_id": "ami-01da975440f4ca3c7",
+              "ami_name": "prod-elasticsearch-us-east-1b-30.mashery.com_04082022",
+              "ami_created": "2022-08-04"
+            },
+            {
+              "instance_id": "i-029d99bc45a28f1cb",
+              "name": "prod-elasticsearch-us-east-1d-02.mashery.com",
+              "private_ip": "172.16.167.142",
+              "instance_type": "m4.2xlarge",
+              "launched": "2024-03-18T09:16:00Z",
+              "ami_id": "ami-0f90ecb8628762c00",
+              "ami_name": "prod-elasticsearch-us-east-1d-31.mashery.com_04082022",
+              "ami_created": "2022-08-04"
+            }
+          ],
+          "self_managed_es_version": "unknown — cannot determine from read-only API; AMIs baked 2022-08-04; Puppet 'elksuite::elasticsearch' module; hieradata references commented-out 'elasticversion: 1.4.4' in legacy node YAMLs suggesting very old lineage; cluster name: rd_prod_elasticsearch_vpc",
+          "self_managed_es_upgrade_risk": "high",
+          "upgrade_risk": "high",
+          "upgrade_notes": "Production has two search deployments: (1) Managed OpenSearch Service (apim-opensearch) at 2.11 — 2 major versions behind latest 3.5, medium-high risk to upgrade. (2) Self-managed EC2 elasticsearch cluster (3 nodes, m4.2xlarge, AMIs from August 2022) — version unknown from read-only access, instance type m4 is previous-gen, AMIs are nearly 4 years old. This legacy cluster is the highest-priority maintenance item: m4 instances are not current-gen, 2022 AMIs mean ~4 years without OS patches, and the underlying ES version is likely very old (possibly 1.x based on hieradata comments). Recommended: SSM session or bastion access needed to confirm ES version on self-managed nodes. For the managed OpenSearch domain, upgrade path: 2.11 → 2.latest → 3.x (staged)."
+        }
+      ],
+      "recommendation": "All three accounts run Amazon OpenSearch Service at version 2.11, which is 2 major versions behind the latest available (3.5). Upgrade should be executed QA first, then Production, then Staging (in that order). Each major version jump (2.x → 3.x) requires careful review of breaking changes including deprecated REST API removal and ILM changes. The self-managed EC2 Elasticsearch cluster in Production (3 nodes, m4.2xlarge, 2022 AMIs) is the most critical maintenance item: instance type is previous-gen, AMIs are ~4 years old (no OS patches), and ES version could not be determined via read-only access. A bastion/SSM session should be used to run 'curl -s http://localhost:9200/' on one node to confirm version. If the version is 1.x or 5.x, this cluster may be a migration candidate to the managed OpenSearch Service."
+    },
+    {
+      "name": "cassandra",
+      "notes": "Cassandra search was performed across all three accounts using Name tag patterns: '*cassandra*', '*Cassandra*', '*cass*'. No running Cassandra EC2 instances were found in any account. The production account (279 running instances) and QA account (293 running instances) were fully enumerated — neither contains any Cassandra-named instances. The 'cassandra_reaper' Puppet module exists in apim-sre-puppet6 (puppet module path: modules/cassandra_reaper) but no live instances were found. Cassandra may be a decommissioned component or not deployed in these AWS accounts.",
+      "latest_version": "cassandra-5.0.7",
+      "accounts": [
+        {
+          "account_id": "566161767908",
+          "account_name": "boomi-mashery-staging",
+          "current_version": null,
+          "instances_found": 0,
+          "instances_checked": 103,
+          "status": "not_deployed",
+          "upgrade_risk": "N/A",
+          "upgrade_notes": "No Cassandra instances found. 103 running instances enumerated — none match Cassandra naming patterns. Not deployed in this account."
+        },
+        {
+          "account_id": "680833432085",
+          "account_name": "boomi-mashery-saas-qa",
+          "current_version": null,
+          "instances_found": 0,
+          "instances_checked": 293,
+          "status": "not_deployed",
+          "upgrade_risk": "N/A",
+          "upgrade_notes": "No Cassandra instances found. 293 running instances enumerated — none match Cassandra naming patterns. Not deployed in this account."
+        },
+        {
+          "account_id": "809167139867",
+          "account_name": "boomi-mashery-production",
+          "current_version": null,
+          "instances_found": 0,
+          "instances_checked": 279,
+          "status": "not_deployed",
+          "upgrade_risk": "N/A",
+          "upgrade_notes": "No Cassandra instances found. 279 running instances enumerated — none match Cassandra naming patterns. A 'cassandra_reaper' Puppet module exists in apim-sre-puppet6 suggesting historical use, but no live nodes found in this account."
+        }
+      ],
+      "recommendation": "No action required. Cassandra is not deployed in any of the three audited accounts. The presence of a 'cassandra_reaper' Puppet module suggests possible prior use or use in accounts outside the audit scope. No version upgrade is needed."
+    }
+  ],
+  "errors": [],
+  "audit_notes": [
+    "OpenSearch versions confirmed live via 'aws opensearch describe-domain' in all three accounts",
+    "OpenSearch versions cross-validated against Terraform tfvars in apim-sre-terraform-iac repo — both sources agree on 2.11",
+    "Latest AWS OpenSearch Service version confirmed as 3.5 via 'aws opensearch list-versions'",
+    "Latest open-source Cassandra confirmed as cassandra-5.0.7 via GitHub tags API",
+    "Latest open-source Elasticsearch confirmed as v9.3.2 via GitHub releases API (note: AWS OpenSearch is a fork from ES 7.10 and versioned independently)",
+    "Self-managed ES EC2 cluster in Production (3 nodes): version cannot be determined from read-only AWS API — no SSM run-command, no direct network access to port 9200 from audit host; AMIs from 2022-08-04",
+    "Cassandra: 0 instances found across all three accounts (103 + 293 + 279 = 675 total running instances checked)",
+    "Production also has 'apim-opensearch-proxy' EC2 instance — likely an nginx/HAProxy sidecar for the managed OpenSearch domain; not audited separately",
+    "Staging: 103 running instances — no Elasticsearch or Cassandra EC2 nodes",
+    "QA: 293 running instances — no Elasticsearch or Cassandra EC2 nodes (qa-ambari-data-* nodes are HBase/Hadoop, not ES or Cassandra)"
+  ]
+}

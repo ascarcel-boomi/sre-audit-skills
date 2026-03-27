@@ -1,0 +1,515 @@
+{
+  "teammate": "maint-infra",
+  "epic_key": "CAMSRE-24432",
+  "account_ids": [
+    "566161767908",
+    "680833432085",
+    "809167139867"
+  ],
+  "status": "completed",
+  "started_at": "2026-03-27T16:46:03Z",
+  "completed_at": "2026-03-27T17:00:00Z",
+  "services": [
+    {
+      "name": "ami-age",
+      "accounts": [
+        {
+          "account_id": "566161767908",
+          "account_name": "staging",
+          "amis_total": 13,
+          "amis_stale": 8,
+          "oldest_ami_days": 1337,
+          "stale_amis": [
+            {
+              "ami_id": "ami-086a77120f9e53607",
+              "name": "CentOS 6.10 x86_64 HVM EBS puppet6 2022-07-28",
+              "age_days": 1337
+            },
+            {
+              "ami_id": "ami-09461bb8149e451a5",
+              "name": "CentOS 7.9.2009 x86_64 HVM EBS puppet6 2023-04-10",
+              "age_days": 1081
+            },
+            {
+              "ami_id": "ami-0c45726409467e349",
+              "name": "content-mock",
+              "age_days": 780
+            },
+            {
+              "ami_id": "ami-0dd6a5d3354342a7a",
+              "name": "al2023-ami-minimal-2023.8.20250804.0-kernel-6.1-x86_64",
+              "age_days": 237
+            },
+            {
+              "ami_id": "ami-06c3254d99b7c0139",
+              "name": "al2023-ami-minimal-2023.8.20250908.0-kernel-6.1-x86_64",
+              "age_days": 201
+            },
+            {
+              "ami_id": "ami-05830ec69a37ba307",
+              "name": "mcrouter-build-40",
+              "age_days": 142
+            },
+            {
+              "ami_id": "ami-0cb00c084016544b0",
+              "name": "puppetserver-build-32",
+              "age_days": 115
+            },
+            {
+              "ami_id": "ami-019ebe9a4cd613034",
+              "name": "al2023-ami-minimal-2023.9.20251208.0-kernel-6.12-x86_64",
+              "age_days": 113
+            }
+          ]
+        },
+        {
+          "account_id": "680833432085",
+          "account_name": "qa",
+          "amis_total": 53,
+          "amis_stale": 39,
+          "oldest_ami_days": 2978,
+          "stale_amis": [
+            {
+              "ami_id": "ami-8490a8fe",
+              "name": "CentOS 6.9 x86_64 HVM EBS 2018-01-29",
+              "age_days": 2978
+            },
+            {
+              "ami_id": "ami-33f4504e",
+              "name": "CentOS 6.9 x86_64 HVM EBS 2018-03-30",
+              "age_days": 2918
+            },
+            {
+              "ami_id": "ami-09a9aa72a0293930c",
+              "name": "CentOS 6.9 x86_64 HVM ENA EBS 2018-09-26",
+              "age_days": 2738
+            },
+            {
+              "ami_id": "ami-088ec735bd3e305c1",
+              "name": "CentOS 6.9 x86_64 HVM EBS 2018-10-31",
+              "age_days": 2703
+            },
+            {
+              "ami_id": "ami-05490554f2be6b0ba",
+              "name": "CentOS 7.5.1804 x86_64 HVM ENA EBS puppet3 2018-11-09",
+              "age_days": 2694
+            },
+            {
+              "ami_id": "ami-0d743dbad0e1756e9",
+              "name": "CentOS 7.5.1804 x86_64 HVM ENA EBS puppet6 2018-11-13",
+              "age_days": 2689
+            },
+            {
+              "ami_id": "ami-038aea86f564bf9b6",
+              "name": "qa-sonar-us-east-1b-01.masherylabs.com_12042022",
+              "age_days": 1444
+            },
+            {
+              "ami_id": "ami-072906f0cf727b9fa",
+              "name": "prod-kafka-ecls-us-east-1a-01",
+              "age_days": 1442
+            },
+            {
+              "ami_id": "ami-0b1643d05e7835c79",
+              "name": "prod-ecls-ss-us-east-1a-01.use1.mashery.com_14042022",
+              "age_days": 1442
+            },
+            {
+              "ami_id": "ami-0455d02b9806f02be",
+              "name": "prod-zoo-ecls-us-east-1d-03.use1.mashery.com_14042022",
+              "age_days": 1442
+            },
+            {
+              "ami_id": "ami-0251a27779ef1c759",
+              "name": "prod-ecls-crud-server-us-east-1a-01.use1.mashery.com_14042022",
+              "age_days": 1442
+            },
+            {
+              "ami_id": "ami-0d9d69c49a19e2c59",
+              "name": "qa-kafka-us-east-1a-09.qa.masherylabs.com-AMI-23062022",
+              "age_days": 1372
+            },
+            {
+              "ami_id": "ami-03443eaa22b97c3a7",
+              "name": "qa-zoo-us-east-1e-22.qa.masherylabs.com",
+              "age_days": 1357
+            },
+            {
+              "ami_id": "ami-086a77120f9e53607",
+              "name": "CentOS 6.10 x86_64 HVM EBS puppet6 2022-07-28",
+              "age_days": 1337
+            },
+            {
+              "ami_id": "ami-05d5c7968b8eb215e",
+              "name": "CentOS 7.9.2009 x86_64 HVM EBS puppet6 2022-07-28",
+              "age_days": 1336
+            },
+            {
+              "ami_id": "ami-06397e0999fed4dd9",
+              "name": "qa-waenv04-latencyinjector.use1.mashspud.com",
+              "age_days": 1280
+            },
+            {
+              "ami_id": "ami-09461bb8149e451a5",
+              "name": "CentOS 7.9.2009 x86_64 HVM EBS puppet6 2023-04-10",
+              "age_days": 1081
+            },
+            {
+              "ami_id": "ami-038de497a1957d8e6",
+              "name": "qa-mashery-latencyinjector.use1.mashspud.com",
+              "age_days": 958
+            },
+            {
+              "ami_id": "ami-0c45726409467e349",
+              "name": "content-mock",
+              "age_days": 780
+            },
+            {
+              "ami_id": "ami-01816d07b1128cd2d",
+              "name": "al2023-ami-2023.6.20241212.0-kernel-6.1-x86_64",
+              "age_days": 469
+            },
+            {
+              "ami_id": "ami-0b09e7ce91108e264",
+              "name": "emr-7_6_0-arm64-2023_6_20250123_4-default",
+              "age_days": 425
+            },
+            {
+              "ami_id": "ami-01cf0e1aea9a336eb",
+              "name": "qa-ecls-ss-us-east-1c-02.use1.mashspud.com",
+              "age_days": 398
+            },
+            {
+              "ami_id": "ami-073a2eb7aef16637a",
+              "name": "mcrouter-build-35",
+              "age_days": 295
+            },
+            {
+              "ami_id": "ami-0023bfdcc2b43683f",
+              "name": "al2023-ami-minimal-2023.8.20250721.2-kernel-6.1-x86_64",
+              "age_days": 250
+            },
+            {
+              "ami_id": "ami-007f9744891c45503",
+              "name": "amzn2-ami-hvm-2.0.20250728.1-x86_64-ebs",
+              "age_days": 240
+            },
+            {
+              "ami_id": "ami-0dd6a5d3354342a7a",
+              "name": "al2023-ami-minimal-2023.8.20250804.0-kernel-6.1-x86_64",
+              "age_days": 237
+            },
+            {
+              "ami_id": "ami-0a19bcec6d2ec60fb",
+              "name": "al2023-ami-minimal-2023.8.20250818.0-kernel-6.1-x86_64",
+              "age_days": 225
+            },
+            {
+              "ami_id": "ami-08c40d9b73dcb0479",
+              "name": "qa-spark-ecle-us-east-1b-32.use1.mashspud.com_29082025",
+              "age_days": 209
+            },
+            {
+              "ami_id": "ami-06c3254d99b7c0139",
+              "name": "al2023-ami-minimal-2023.8.20250908.0-kernel-6.1-x86_64",
+              "age_days": 201
+            },
+            {
+              "ami_id": "ami-07c1fa5792ef8fe27",
+              "name": "al2023-ami-minimal-2023.8.20250915.0-kernel-6.1-x86_64",
+              "age_days": 197
+            },
+            {
+              "ami_id": "ami-014b824b957230c1f",
+              "name": "al2023-ami-minimal-2023.9.20250929.0-kernel-6.12-x86_64",
+              "age_days": 182
+            },
+            {
+              "ami_id": "ami-0bd054dc85caf13c1",
+              "name": "al2023-ami-minimal-2023.9.20250929.0-kernel-6.1-x86_64",
+              "age_days": 182
+            },
+            {
+              "ami_id": "ami-05830ec69a37ba307",
+              "name": "mcrouter-build-40",
+              "age_days": 142
+            },
+            {
+              "ami_id": "ami-0e8176e2bde15daa9",
+              "name": "druid",
+              "age_days": 140
+            },
+            {
+              "ami_id": "ami-03f4588dde8fcd614",
+              "name": "al2023-ami-minimal-2023.9.20251117.1-kernel-6.12-x86_64",
+              "age_days": 129
+            },
+            {
+              "ami_id": "ami-0cb00c084016544b0",
+              "name": "puppetserver-build-32",
+              "age_days": 115
+            },
+            {
+              "ami_id": "ami-019ebe9a4cd613034",
+              "name": "al2023-ami-minimal-2023.9.20251208.0-kernel-6.12-x86_64",
+              "age_days": 113
+            },
+            {
+              "ami_id": "ami-08feedf933da19999",
+              "name": "splunk-search-hvm-us-east-1e-02-vpc.mashery.com - root",
+              "age_days": 107
+            },
+            {
+              "ami_id": "ami-03a77fa4c346efaf3",
+              "name": "amazon-eks-node-al2023-x86_64-standard-1.33-v20251209",
+              "age_days": 106
+            }
+          ]
+        },
+        {
+          "account_id": "809167139867",
+          "account_name": "production",
+          "amis_total": 39,
+          "amis_stale": 32,
+          "oldest_ami_days": 2978,
+          "stale_amis": [
+            {
+              "ami_id": "ami-8490a8fe",
+              "name": "CentOS 6.9 x86_64 HVM EBS 2018-01-29",
+              "age_days": 2978
+            },
+            {
+              "ami_id": "ami-33f4504e",
+              "name": "CentOS 6.9 x86_64 HVM EBS 2018-03-30",
+              "age_days": 2918
+            },
+            {
+              "ami_id": "ami-0d743dbad0e1756e9",
+              "name": "CentOS 7.5.1804 x86_64 HVM ENA EBS puppet6 2018-11-13",
+              "age_days": 2689
+            },
+            {
+              "ami_id": "ami-08734d58eff3942fe",
+              "name": "CentOS 6.10 x86_64 HVM ENA EBS puppet 3 2018-12-20",
+              "age_days": 2653
+            },
+            {
+              "ami_id": "ami-03eb6ebb8a704874b",
+              "name": "prod-kafka-us-east-1d-12.mashery.com-13072022",
+              "age_days": 1352
+            },
+            {
+              "ami_id": "ami-086a77120f9e53607",
+              "name": "CentOS 6.10 x86_64 HVM EBS puppet6 2022-07-28",
+              "age_days": 1337
+            },
+            {
+              "ami_id": "ami-05d5c7968b8eb215e",
+              "name": "CentOS 7.9.2009 x86_64 HVM EBS puppet6 2022-07-28",
+              "age_days": 1336
+            },
+            {
+              "ami_id": "ami-0f25957c6de034133",
+              "name": "splunk-indexer-us-east-vpc-migration-01082022",
+              "age_days": 1333
+            },
+            {
+              "ami_id": "ami-0f90ecb8628762c00",
+              "name": "prod-elasticsearch-us-east-1d-31.mashery.com_04082022",
+              "age_days": 1330
+            },
+            {
+              "ami_id": "ami-01da975440f4ca3c7",
+              "name": "prod-elasticsearch-us-east-1b-30.mashery.com_04082022",
+              "age_days": 1330
+            },
+            {
+              "ami_id": "ami-0b48541c678c73f1f",
+              "name": "prod-elasticsearch-us-east-1e-32.mashery.com_04082022",
+              "age_days": 1330
+            },
+            {
+              "ami_id": "ami-02df4a5d27ca1d880",
+              "name": "prod-gearman-us-east-1b-03-vpc-migration-root-volume",
+              "age_days": 1325
+            },
+            {
+              "ami_id": "ami-0faf0a3b42fdce4d3",
+              "name": "prod-gearman-worker-us-east-1d-15-vpc-migration",
+              "age_days": 1325
+            },
+            {
+              "ami_id": "ami-032c262606ded780e",
+              "name": "prod-gearman-worker-us-east-1b-14-vpc-migration",
+              "age_days": 1325
+            },
+            {
+              "ami_id": "ami-0c38abae0ba6ed520",
+              "name": "prod-content-mock-us-east-1d-02-image-08102022",
+              "age_days": 1324
+            },
+            {
+              "ami_id": "ami-079de6e2e993e2fdf",
+              "name": "prod-content-mock-us-east-1d-01-image-08102022",
+              "age_days": 1324
+            },
+            {
+              "ami_id": "ami-09461bb8149e451a5",
+              "name": "CentOS 7.9.2009 x86_64 HVM EBS puppet6 2023-04-10",
+              "age_days": 1081
+            },
+            {
+              "ami_id": "ami-0c45726409467e349",
+              "name": "content-mock",
+              "age_days": 780
+            },
+            {
+              "ami_id": "ami-0a537db12facdd628",
+              "name": "prod-spark-ecls-us-east-1d-14.use1.mashery.com",
+              "age_days": 366
+            },
+            {
+              "ami_id": "ami-073a2eb7aef16637a",
+              "name": "mcrouter-build-35",
+              "age_days": 295
+            },
+            {
+              "ami_id": "ami-07ed357abb12b1b0f",
+              "name": "al2023-ami-minimal-2023.7.20250609.0-kernel-6.1-x86_64",
+              "age_days": 292
+            },
+            {
+              "ami_id": "ami-007f9744891c45503",
+              "name": "amzn2-ami-hvm-2.0.20250728.1-x86_64-ebs",
+              "age_days": 240
+            },
+            {
+              "ami_id": "ami-0a19bcec6d2ec60fb",
+              "name": "al2023-ami-minimal-2023.8.20250818.0-kernel-6.1-x86_64",
+              "age_days": 225
+            },
+            {
+              "ami_id": "ami-0ba12b973c93bede6",
+              "name": "splunk-int-fwd-us-east-1d-03.use1.mashery.com_root_10092025",
+              "age_days": 197
+            },
+            {
+              "ami_id": "ami-0d823ae036c005edf",
+              "name": "al2023-ami-minimal-2023.9.20251027.0-kernel-6.1-x86_64",
+              "age_days": 154
+            },
+            {
+              "ami_id": "ami-05830ec69a37ba307",
+              "name": "mcrouter-build-40",
+              "age_days": 142
+            },
+            {
+              "ami_id": "ami-0ba15e2c4dcffba60",
+              "name": "al2023-ami-minimal-2023.9.20251105.0-kernel-6.12-x86_64",
+              "age_days": 142
+            },
+            {
+              "ami_id": "ami-02e9e28d4a71d10db",
+              "name": "al2023-ami-minimal-2023.9.20251110.1-kernel-6.12-x86_64",
+              "age_days": 138
+            },
+            {
+              "ami_id": "ami-0f185d5078be3aa71",
+              "name": "al2023-ami-minimal-2023.9.20251110.1-kernel-6.1-x86_64",
+              "age_days": 138
+            },
+            {
+              "ami_id": "ami-03f4588dde8fcd614",
+              "name": "al2023-ami-minimal-2023.9.20251117.1-kernel-6.12-x86_64",
+              "age_days": 129
+            },
+            {
+              "ami_id": "ami-0cb00c084016544b0",
+              "name": "puppetserver-build-32",
+              "age_days": 115
+            },
+            {
+              "ami_id": "ami-019ebe9a4cd613034",
+              "name": "al2023-ami-minimal-2023.9.20251208.0-kernel-6.12-x86_64",
+              "age_days": 113
+            }
+          ]
+        }
+      ],
+      "recommendation": "Refresh 79 AMIs older than 90 days across all accounts. Priority: CentOS 6 AMIs (some from 2018, up to 2978 days old) must be replaced immediately; CentOS 7.9 puppet6 AMIs (1081-1337 days) need urgent refresh. The new bastion AMI ami-0ee72650e64503637 (24 days old) is current and should be adopted for remaining CentOS-based instances."
+    },
+    {
+      "name": "os-patches",
+      "accounts": [
+        {
+          "account_id": "566161767908",
+          "account_name": "staging",
+          "total_managed": 44,
+          "non_compliant_instances": 0,
+          "patch_compliance_note": "SSM Patch Manager not configured (no patch baselines or compliance data returned by list-resource-compliance-summaries)",
+          "platforms": {
+            "Amazon Linux 2023": 37,
+            "Ubuntu 22.04": 4,
+            "CentOS Linux 7.9.2009": 3
+          },
+          "ssm_agent_versions": {
+            "3.3.3050.0": 22,
+            "3.3.3572.0": 4,
+            "3.3.3598.0": 18
+          },
+          "agent_outdated_count": 22
+        },
+        {
+          "account_id": "680833432085",
+          "account_name": "qa",
+          "total_managed": 162,
+          "non_compliant_instances": 0,
+          "patch_compliance_note": "SSM Patch Manager not configured (no patch baselines or compliance data returned)",
+          "platforms": {
+            "Amazon Linux 2023": 110,
+            "Ubuntu 22.04": 22,
+            "CentOS Linux 7.9.2009": 18,
+            "Amazon Linux 2": 1,
+            "CentOS Linux 6": 11
+          },
+          "ssm_agent_versions": {
+            "3.2.582.0": 7,
+            "3.3.2299.0": 13,
+            "3.3.3050.0": 66,
+            "3.3.3572.0": 28,
+            "3.3.3598.0": 48
+          },
+          "agent_outdated_count": 86
+        },
+        {
+          "account_id": "809167139867",
+          "account_name": "production",
+          "total_managed": 156,
+          "non_compliant_instances": 0,
+          "patch_compliance_note": "SSM Patch Manager not configured (no patch baselines or compliance data returned)",
+          "platforms": {
+            "Amazon Linux 2023": 93,
+            "Ubuntu 22.04": 20,
+            "CentOS Linux 7.9.2009": 30,
+            "Amazon Linux 2": 1,
+            "CentOS Linux 6": 12
+          },
+          "ssm_agent_versions": {
+            "3.2.582.0": 35,
+            "3.3.2299.0": 11,
+            "3.3.3050.0": 35,
+            "3.3.3572.0": 17,
+            "3.3.3598.0": 58
+          },
+          "agent_outdated_count": 98
+        }
+      ],
+      "recommendation": "SSM Patch Manager is not configured in any account (list-resource-compliance-summaries returns zero items). No automated patching pipeline exists. Recommend: (1) Configure SSM patch baselines for AL2023, Ubuntu 22.04, and CentOS; (2) Associate instances with patch groups; (3) Update SSM agents \u2014 3.2.582.0 (CentOS instances, EOL-level agent) present in QA (7) and Prod (35); 3.3.2299.0 (outdated) present in QA (13) and Prod (11). Latest observed version is 3.3.3598.0."
+    }
+  ],
+  "errors": [
+    "ssm:ListComplianceItems ValidationException in all accounts \u2014 API requires a specific ResourceId; used list-resource-compliance-summaries instead which confirmed no patch baselines are configured",
+    "2 AMI IDs in QA (ami-00d4e1d5d937ec047, ami-0a13bb42fa8e35999) not returned by describe-images \u2014 likely private AMIs owned by another account; excluded from stale count",
+    "4 AMI IDs in Production (ami-0835a26edeb223295, ami-01cc64ba71552b378, ami-0279e2fdff1de82f9, ami-0e975b241fcad0afa) not returned by describe-images \u2014 excluded from stale count"
+  ]
+}

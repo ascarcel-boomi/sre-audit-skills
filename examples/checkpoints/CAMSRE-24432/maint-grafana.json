@@ -1,0 +1,68 @@
+{
+  "teammate": "maint-grafana",
+  "epic_key": "CAMSRE-24432",
+  "account_ids": ["566161767908", "680833432085", "809167139867"],
+  "status": "complete",
+  "started_at": "2026-03-27T16:45:00Z",
+  "completed_at": "2026-03-27T16:52:02Z",
+  "services": [
+    {
+      "name": "grafana",
+      "accounts": [
+        {
+          "account_id": "566161767908",
+          "account_name": "boomi-mashery-staging",
+          "current_version": null,
+          "latest_version": "12.4.2",
+          "behind_by": "N/A — no instances found",
+          "instances_checked": [],
+          "upgrade_risk": "N/A",
+          "upgrade_notes": "No Grafana instances found in Staging (108 total running instances checked by Name tag, role tag, and mashery_role tag). Grafana is not deployed in this account."
+        },
+        {
+          "account_id": "680833432085",
+          "account_name": "boomi-mashery-saas-qa",
+          "current_version": null,
+          "latest_version": "12.4.2",
+          "behind_by": "N/A — no instances found",
+          "instances_checked": [],
+          "upgrade_risk": "N/A",
+          "upgrade_notes": "No Grafana instances found in QA (327 total running instances checked by Name tag, role tag, and mashery_role tag). Grafana is not deployed in this account."
+        },
+        {
+          "account_id": "809167139867",
+          "account_name": "boomi-mashery-production",
+          "current_version": "12.3.1",
+          "latest_version": "12.4.2",
+          "behind_by": "1 minor version (12.3.1 vs 12.4.2)",
+          "instances_checked": [
+            "i-097574da842f0d522",
+            "i-0d812a5f726fe8b60"
+          ],
+          "ami_id": "ami-0ee72650e64503637",
+          "ami_name": "al2023-ami-minimal-2023.10.20260302.1-kernel-6.18-x86_64",
+          "ami_created": "2026-03-03",
+          "launch_template_id": "lt-07a11f2e916019739",
+          "launch_template_version": 33,
+          "launch_template_updated": "2026-03-19",
+          "asg_name": "grafana-asg",
+          "alb_dns": "grafana-1118485184.us-east-1.elb.amazonaws.com",
+          "version_source": "live API health endpoint (https://grafana-1118485184.us-east-1.elb.amazonaws.com/api/health)",
+          "upgrade_risk": "low",
+          "upgrade_notes": "Running 12.3.1 (released ~Feb 2026), latest is 12.4.2 (released 2026-03-25). Gap is 1 minor version. Both are in the Grafana 12.x LTS line. 12.4.x includes dashboard improvements, alerting enhancements, and security fixes. No major breaking changes expected between 12.3 and 12.4. Grafana is deployed via Puppet on Amazon Linux 2023 instances in an ASG (2 nodes). Upgrade path: update Puppet hiera/manifest to pin new grafana RPM version, roll via ASG instance refresh. AMI itself (al2023 2026-03-03) is recent and does not need replacement."
+        }
+      ],
+      "recommendation": "Upgrade Production Grafana from 12.3.1 to 12.4.2 (latest as of 2026-03-25). Risk is LOW — same major version, 1 minor release behind. Recommended path: update the Grafana package version in Puppet configuration (apim-sre-puppet6 or apim-sre-hieradata), then trigger an ASG instance refresh on grafana-asg to roll both nodes with zero-downtime. Validate via ALB health endpoint post-rollout. Staging and QA do not have Grafana deployed — no action needed for those accounts. AMI freshness is adequate (al2023 kernel 6.18, built 2026-03-03, launch template updated 2026-03-19)."
+    }
+  ],
+  "errors": [],
+  "audit_notes": [
+    "Version confirmed live via ALB endpoint: grafana-1118485184.us-east-1.elb.amazonaws.com/api/health",
+    "Staging: 108 running instances checked — no Grafana found",
+    "QA: 327 running instances checked — no Grafana found",
+    "Production: 2 instances in grafana-asg, both using AMI ami-0ee72650e64503637 (AL2023 minimal, kernel 6.18)",
+    "Grafana runs on port 443 (HTTPS) behind the ALB; direct EC2 access not reachable from audit host",
+    "Puppet manages Grafana installation — version pinned in puppet config (apim-sre-puppet6/apim-sre-hieradata, not found locally, likely in remote repo)",
+    "Latest Grafana release v12.4.2 published 2026-03-25 (day before this audit)"
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "teammate": "security-staging",
+  "epic_key": "CAMSRE-24260",
+  "account_id": "566161767908",
+  "status": "complete",
+  "started_at": "2026-03-27T00:00:00Z",
+  "completed_at": "2026-03-27T15:45:00Z",
+  "summary": {
+    "total_findings": 25,
+    "critical": 3,
+    "high": 17,
+    "medium": 5,
+    "sources": {
+      "Inspector": "50+ active CRITICAL/HIGH CVEs (kernel, SSM agent, Lambda packages); capped at representative sample",
+      "SecurityHub": "200+ FAILED controls across 100+ resources; capped to unique controls by severity",
+      "IAM": "Wildcard admin policy + 365 roles audited"
+    },
+    "ssm_agent": {
+      "total_managed": 45,
+      "online": 44,
+      "connection_lost": 1,
+      "outdated_agent_lt_3_3_3572": 24,
+      "not_ssm_managed": 5,
+      "note": "5 instances flagged by SSM.1 control as not managed; 24 running agent version 3.3.3050.0 which contains active CVE-2025-47912"
+    }
+  },
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "service": "IAM",
+      "resource_arn": "arn:aws:iam::566161767908:role/admin",
+      "source": "IAM",
+      "source_id": "IAM-WILDCARD-POLICY",
+      "title": "IAM role 'admin' has inline policy with Action:* Resource:*",
+      "description": "The 'admin' IAM role has an inline policy named 'identity-admin' granting full wildcard permissions (Effect: Allow, Action: *, Resource: *). This is a standing overly-permissive role that violates least-privilege. It was created 2025-01-09. The 'Administrators' role separately has AdministratorAccess AWS managed policy attached.",
+      "recommendation": "Replace the inline wildcard policy with scoped IAM policies. Break out admin access into specific service policies or use AWS SSO permission sets with least-privilege. Apply regular role last-used reviews; any role unused >90 days should be removed.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "CRITICAL",
+      "service": "SSM",
+      "resource_arn": "arn:aws:ssm:us-east-1:566161767908:account",
+      "source": "SecurityHub",
+      "source_id": "SSM.7",
+      "title": "SSM documents have public sharing enabled at account level",
+      "description": "SecurityHub control SSM.7 is FAILED: SSM documents do not have the block-public-sharing setting enabled. This allows SSM documents in the account to be shared publicly, potentially exposing operational runbooks, commands, or sensitive configuration data to external parties.",
+      "recommendation": "Enable block public sharing for SSM documents via AWS Systems Manager > Documents > Account Settings. Run: aws ssm update-service-setting --setting-id /ssm/documents/console/public-sharing-permission --setting-value Disable",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "CRITICAL",
+      "service": "Config",
+      "resource_arn": "arn:aws:config:us-east-1:566161767908:account",
+      "source": "SecurityHub",
+      "source_id": "Config.1",
+      "title": "AWS Config is not enabled or not using service-linked role",
+      "description": "SecurityHub control Config.1 is FAILED for account 566161767908. AWS Config may not be recording all resource types or may not be using the service-linked role for resource recording. This creates a compliance blind spot across HIPAA, SOC2, PCI, and ISO-27001 which all require continuous configuration monitoring and audit trails.",
+      "recommendation": "Enable AWS Config in all regions with the service-linked role (AWSServiceRoleForConfig). Enable recording for all resource types. Ensure Config delivery channel is pointed to an S3 bucket with versioning and an SNS topic for notifications.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "HIGH",
+      "service": "EC2",
+      "resource_arn": "arn:aws:ec2:us-east-1:566161767908:instance/multiple",
+      "source": "SecurityHub",
+      "source_id": "EC2.8",
+      "title": "33 EC2 instances not enforcing IMDSv2 (SSRF protection gap)",
+      "description": "SecurityHub control EC2.8 FAILED on 33 EC2 instances. These instances allow IMDSv1 requests (no session-oriented authentication), making them vulnerable to SSRF-based credential theft attacks. Affects staging environment instances including production-like pc3/pc4 silo workers. IMDSv1 is flagged under PCI-DSS Req 6.2, SOC2 CC6.1, and NIST SP 800-53 SC-12.",
+      "recommendation": "Enforce IMDSv2 on all EC2 instances: aws ec2 modify-instance-metadata-options --instance-id <id> --http-tokens required --http-endpoint enabled. Update all launch templates to default HttpTokens=required. Audit ASG launch templates and AMIs.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "HIGH",
+      "service": "EC2",
+      "resource_arn": "arn:aws:ec2:us-east-1:566161767908:instance/i-023e948d30bee5575",
+      "source": "Inspector",
+      "source_id": "CVE-2025-47912",
+      "title": "CVE-2025-47912 in amazon-ssm-agent (CVSS 8.7) — active on 24 instances",
+      "description": "Active Inspector finding (score 8.7, network-exploitable). Affects amazon-ssm-agent 3.3.3050.0: Go's net/url Parse function allows non-IPv6 addresses in square brackets in the URL host component, violating RFC 3986. Amazon Linux severity is HIGH. Fix available: upgrade to amazon-ssm-agent 3.3.3572.0+. 24 instances are confirmed running the vulnerable agent version (3.3.3050.0). Representative instance: i-023e948d30bee5575 (r4.2xlarge).",
+      "recommendation": "Update amazon-ssm-agent on all 24 affected instances. Use SSM Run Command with document AWS-UpdateSSMAgent to patch in bulk. Pin launch templates to AMIs containing agent >= 3.3.3572.0. Also update libcap to >= 2.73-1.amzn2023.0.4.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "HIGH",
+      "service": "EC2",
+      "resource_arn": "arn:aws:ec2:us-east-1:566161767908:instance/i-034b6df45e6403b85",
+      "source": "Inspector",
+      "source_id": "CVE-2025-38535",
+      "title": "Multiple HIGH kernel CVEs (linux-image-aws) on Ubuntu instances (CVSS 7.8)",
+      "description": "Active Inspector findings on Ubuntu EC2 instances (i-034b6df45e6403b85, i-0f93894f1bc38f4ec, i-002ccacdcc51bb478, i-01645ecd10ec72332, i-0f020a6da1b7ad7a1, i-0571322a127b54cba, i-08cb856e738381c03) with multiple linux-image-aws CVEs (CVE-2025-38535, CVE-2025-37899, CVE-2025-37914, CVE-2025-38415, CVE-2025-38552, CVE-2025-38593, CVE-2025-39911, CVE-2025-39853 and more). All CVSS 7.0-7.8, all have fixes available. These are local privilege escalation and kernel memory corruption vulnerabilities.",
+      "recommendation": "Run apt-get update && apt-get upgrade linux-image-aws on all Ubuntu instances, or terminate/replace with updated AMIs. Prioritize instances that are online and externally accessible. Enforce patching SLA of 30 days for HIGH severity CVEs.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "HIGH",
+      "service": "EC2",
+      "resource_arn": "arn:aws:ec2:us-east-1:566161767908:instance/i-002d2932faf0f7b9d",
+      "source": "Inspector",
+      "source_id": "CVE-2025-40075",
+      "title": "Multiple HIGH kernel CVEs (kernel6.12) on Amazon Linux 2023 instances (CVSS 7.0-7.3)",
+      "description": "Active Inspector findings on Amazon Linux 2023 instances with kernel6.12 CVEs: CVE-2025-40075, CVE-2026-23010, CVE-2026-23128, CVE-2025-68292, CVE-2025-68349, CVE-2025-40250, CVE-2025-68803, CVE-2026-23126, CVE-2026-23125, CVE-2025-40277, CVE-2025-40273, CVE-2026-23105. Affects instances i-002d2932faf0f7b9d, i-08a79c99b8dd4bd73, i-0747cb7c3c37ba7da, i-0e711c038ccc61a37, i-0251c0c02d9d214a9, i-02cc24e1f4e8980f9, i-05a6250f33f0b35bd. All have fixes available (kernel6.12 >= 6.12.48).",
+      "recommendation": "Update kernel6.12 on all Amazon Linux 2023 instances. Use SSM Patch Manager with 'Critical and Important' baseline, or run yum update kernel6.12 via SSM Run Command. Schedule maintenance window for patch application with instance reboot.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "HIGH",
+      "service": "EC2",
+      "resource_arn": "arn:aws:ec2:us-east-1:566161767908:instance/i-018c6628a96d8caa6",
+      "source": "Inspector",
+      "source_id": "CVE-2025-68241",
+      "title": "Instance i-018c6628a96d8caa6 is SSM ConnectionLost with active kernel CVE",
+      "description": "Instance i-018c6628a96d8caa6 (Amazon Linux, agent 3.3.2299.0 — severely outdated) has SSM PingStatus=ConnectionLost and an active HIGH Inspector finding CVE-2025-68241 (kernel). This instance cannot be patched via SSM and may be abandoned/forgotten infrastructure. Oldest SSM agent version observed in the fleet.",
+      "recommendation": "Investigate whether this instance is still needed. If active: restore SSM connectivity (check security groups, VPC endpoints, instance IAM role). If abandoned: terminate and remove from all configurations. SSM agent 3.3.2299.0 is multiple major versions behind.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "HIGH",
+      "service": "Lambda",
+      "resource_arn": "arn:aws:lambda:us-east-1:566161767908:function:cs-lambda-eventbridge:$LATEST",
+      "source": "Inspector",
+      "source_id": "CVE-2023-29403",
+      "title": "Lambda function cs-lambda-eventbridge has HIGH CVE in go/stdlib (CVSS 7.8)",
+      "description": "Active Inspector finding on Lambda function cs-lambda-eventbridge ($LATEST). CVE-2023-29403 in go/stdlib (score 7.8, fix available). This is a known Go standard library vulnerability. Lambda functions are directly invocable and this represents a code-level security gap in the serverless stack.",
+      "recommendation": "Rebuild and redeploy cs-lambda-eventbridge with an updated Go runtime that resolves CVE-2023-29403. Update go.mod dependencies and recompile. Consider pinning Lambda to a specific version rather than $LATEST for production-equivalent functions.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "HIGH",
+      "service": "Lambda",
+      "resource_arn": "arn:aws:lambda:us-east-1:566161767908:function:cwsyn-pc3-api_v3-0576f22f-4775-4c19-a27a-5a29cb828685:$LATEST",
+      "source": "Inspector",
+      "source_id": "CVE-2025-66418",
+      "title": "Lambda function (CloudWatch Synthetics) has urllib3 HIGH CVE (CVSS 7.5)",
+      "description": "Active Inspector finding on CloudWatch Synthetics Lambda cwsyn-pc3-api_v3. CVE-2025-66418 in urllib3 (score 7.5, fix available). Synthetics canaries use Python runtimes with bundled dependencies. Vulnerable urllib3 in a network-calling canary could enable SSRF or credential exposure.",
+      "recommendation": "Update the CloudWatch Synthetics canary runtime. In the canary code bundle, upgrade urllib3 to the patched version. Redeploy the canary. Alternatively, update to the latest Synthetics runtime version which may bundle a patched urllib3.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "HIGH",
+      "service": "EC2",
+      "resource_arn": "arn:aws:ec2:us-east-1:566161767908:instance/i-04ec6c35243363ad0",
+      "source": "SecurityHub",
+      "source_id": "EC2.9",
+      "title": "EC2 instance has public IPv4 address assigned",
+      "description": "SecurityHub EC2.9 FAILED: Instance i-04ec6c35243363ad0 has a public IPv4 address. In a staging environment using VPNs/bastion patterns, instances should not be directly internet-reachable. Public IP assignment increases attack surface and violates network segmentation controls (SOC2 CC6.6, PCI-DSS Req 1.3).",
+      "recommendation": "Remove the public IP from the instance (requires stop/start with a new network interface configuration or re-launch). Ensure all traffic routes through ALB/NLB or a NAT gateway. Audit all subnets to disable auto-assign public IP (EC2.15 control also FAILED for subnets).",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "HIGH",
+      "service": "EC2",
+      "resource_arn": "arn:aws:ec2:us-east-1:566161767908:security-group/sg-0f4d035f05fb9edee",
+      "source": "SecurityHub",
+      "source_id": "EC2.2",
+      "title": "VPC default security group allows inbound/outbound traffic",
+      "description": "SecurityHub EC2.2 FAILED: Default security group sg-0f4d035f05fb9edee allows traffic. CIS Benchmark 4.3 also flags this (found in SecurityHub Unknown/4.3 control). Default security groups should have all rules removed so that resources are not inadvertently placed in an overly permissive group. Violates CIS AWS Benchmark, PCI-DSS Req 1.2, SOC2 CC6.6.",
+      "recommendation": "Remove all inbound and outbound rules from the default security group in every VPC. Ensure no EC2 instances, RDS, or other resources use the default security group. Use named security groups with explicit least-privilege rules.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "HIGH",
+      "service": "S3",
+      "resource_arn": "arn:aws:s3:::mashery-ecle-v2-566161767908-us-east-1",
+      "source": "SecurityHub",
+      "source_id": "S3.8",
+      "title": "2 S3 buckets missing public access block configuration",
+      "description": "SecurityHub S3.8 FAILED: Buckets mashery-ecle-v2-566161767908-us-east-1 and mashery-staging-us-east-1 have NO S3 Public Access Block configuration applied (NoSuchPublicAccessBlockConfiguration). Without this, ACLs or bucket policies could unintentionally expose data publicly. mashery-staging-us-east-1 also has no bucket policy. This is a data exposure risk for GDPR (Art. 32) and HIPAA §164.312(a)(2)(iv).",
+      "recommendation": "Apply S3 Block Public Access at the bucket level for both buckets: aws s3api put-public-access-block --bucket <name> --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true. Also enable account-level S3 Block Public Access as a safety net. Review bucket contents to confirm no publicly accessible data.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "HIGH",
+      "service": "S3",
+      "resource_arn": "arn:aws:s3:::dm2-logs-artifacts-staging",
+      "source": "SecurityHub",
+      "source_id": "S3.6",
+      "title": "S3 bucket dm2-logs-artifacts-staging grants cross-account write access to QA Jenkins",
+      "description": "SecurityHub S3.6 FAILED: Bucket dm2-logs-artifacts-staging has a policy granting ListBucket, GetObject, PutObject, DeleteObject, PutObjectAcl to arn:aws:iam::680833432085:role/jenkins-slave (QA account Jenkins). This is a cross-account access grant that SecurityHub flags as potentially allowing unauthorized access from other AWS accounts. Also grants to staging-cam-data-lake. While potentially intentional, this bypasses staging account isolation.",
+      "recommendation": "Review whether the cross-account Jenkins access from account 680833432085 is still required. If needed, scope permissions down (remove DeleteObject, PutObjectAcl). Add a condition restricting access to specific source IP ranges or VPC endpoints. Implement S3 Object Lock for audit artifacts to prevent tampering.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "HIGH",
+      "service": "RDS",
+      "resource_arn": "arn:aws:rds:us-east-1:566161767908:db:pc4-mom-db-0",
+      "source": "SecurityHub",
+      "source_id": "RDS.13",
+      "title": "4 RDS instances have automatic minor version upgrades disabled",
+      "description": "SecurityHub RDS.13 FAILED on 4 RDS instances: pc3-primary-cluster-instance-3, pc4-mom-db-0, pc3-primary-cluster-instance, and one additional. Auto minor version upgrade ensures database engines receive security patches automatically. Disabling this delays patching and violates PCI-DSS Req 6.3.3 (apply security patches) and SOC2 CC7.1.",
+      "recommendation": "Enable automatic minor version upgrades on all 4 RDS instances. In the RDS console or via CLI: aws rds modify-db-instance --db-instance-identifier <id> --auto-minor-version-upgrade. Test in a maintenance window. Review if current engine version is current; consider scheduling a manual minor version upgrade if lagging.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "HIGH",
+      "service": "Inspector",
+      "resource_arn": "arn:aws:inspector2:us-east-1:566161767908:account",
+      "source": "SecurityHub",
+      "source_id": "Inspector.3",
+      "title": "Inspector Lambda code scanning is not enabled",
+      "description": "SecurityHub Inspector.3 FAILED: Amazon Inspector Lambda code scanning is not enabled for the account. This means Lambda function code is not continuously scanned for package vulnerabilities. Given that active HIGH CVEs were found in Lambda functions (cs-lambda-eventbridge, cwsyn-pc3-api_v3), this is an active coverage gap.",
+      "recommendation": "Enable Inspector Lambda code scanning in the Inspector console under Account Management. This provides continuous scanning of Lambda function code packages. No additional cost beyond standard Inspector pricing.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "HIGH",
+      "service": "Macie",
+      "resource_arn": "arn:aws:macie2:us-east-1:566161767908:account",
+      "source": "SecurityHub",
+      "source_id": "Macie.2",
+      "title": "Macie automated sensitive data discovery is not enabled",
+      "description": "SecurityHub Macie.2 FAILED: Amazon Macie automated sensitive data discovery is disabled. Given S3 buckets (mashery-staging-us-east-1, dm2-logs-artifacts-staging) with loose public access controls, there is no automated mechanism to detect if PII, credentials, or regulated data (HIPAA PHI, PCI PAN, GDPR personal data) is stored in S3 without proper protection.",
+      "recommendation": "Enable Macie automated sensitive data discovery in the Macie console. Configure Macie to scan all S3 buckets. Review and action any sensitive data findings, especially in buckets flagged by S3.6 and S3.8. Required for GDPR Art. 30 (records of processing) and HIPAA §164.308(a)(1) (risk analysis).",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "HIGH",
+      "service": "EC2",
+      "resource_arn": "arn:aws:ec2:us-east-1:566161767908:snapshotblockpublicaccess/566161767908",
+      "source": "SecurityHub",
+      "source_id": "EC2.182",
+      "title": "EBS Snapshot public access blocking is not enabled",
+      "description": "SecurityHub EC2.182 FAILED: Amazon EBS snapshots are not blocked from public access at the account level. Any EBS snapshot that is inadvertently shared publicly will be accessible to all AWS accounts. Staging EC2 instances may contain sensitive configurations, credentials in AMIs/snapshots, or customer data.",
+      "recommendation": "Enable EBS Snapshot block public access at the account level: aws ec2 enable-snapshot-block-public-access --state block-all-sharing. Audit existing snapshots for public sharing: aws ec2 describe-snapshots --owner-ids self --filters Name=create-volume-permission.group,Values=all",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "MEDIUM",
+      "service": "EC2",
+      "resource_arn": "arn:aws:ec2:us-east-1:566161767908:volume/multiple",
+      "source": "SecurityHub",
+      "source_id": "EC2.3",
+      "title": "87+ EBS volumes attached without encryption at-rest",
+      "description": "SecurityHub EC2.3 FAILED on 87+ EBS volumes (pages 1 and 2 combined). Volumes are in-use and unencrypted, including vol-0b54e0c7e3b20c45d (20GB, attached to i-00ac64e928024d4e6) and vol-07ecc0ce86aa455b0 (30GB, same instance). Unencrypted EBS volumes fail HIPAA §164.312(a)(2)(iv) (encryption of data at rest), PCI-DSS Req 3.5, SOC2 CC6.7, and GDPR Art. 32.",
+      "recommendation": "Enable EBS default encryption for the account: aws ec2 enable-ebs-encryption-by-default. For existing unencrypted volumes: create encrypted snapshots and replace volumes. Update all launch templates to use encrypted EBS volumes. This is a wide-scope remediation requiring a maintenance plan.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "MEDIUM",
+      "service": "SSM",
+      "resource_arn": "arn:aws:ssm:us-east-1:566161767908:managed-instance/multiple",
+      "source": "SecurityHub",
+      "source_id": "SSM.1",
+      "title": "5 EC2 instances not managed by AWS Systems Manager",
+      "description": "SecurityHub SSM.1 FAILED on 5 EC2 instances. These instances are not registered in SSM, meaning they cannot be patched, inventoried, or accessed via Session Manager. They also cannot receive SSM Run Command instructions for remediation. This creates a compliance gap for patch management (PCI-DSS Req 6, SOC2 CC7.1, HIPAA §164.308(a)(5)).",
+      "recommendation": "Install and start the SSM agent on unmanaged instances. Ensure the EC2 instance profile includes the AmazonSSMManagedInstanceCore policy. Check security group and VPC endpoint connectivity to SSM endpoints. Consider using SSM Quick Setup to onboard remaining instances.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "MEDIUM",
+      "service": "S3",
+      "resource_arn": "arn:aws:s3:::multiple",
+      "source": "SecurityHub",
+      "source_id": "S3.9",
+      "title": "10 S3 buckets missing server access logging",
+      "description": "SecurityHub S3.9 FAILED on 10 S3 buckets. Server access logging is required for audit trails under SOC2 (CC7.2 — monitoring of security events), HIPAA §164.312(b) (audit controls), and PCI-DSS Req 10.2 (log access to data). Without logging, there is no audit trail for data access or modification.",
+      "recommendation": "Enable S3 server access logging for all buckets, directing logs to a dedicated audit log bucket. Use aws s3api put-bucket-logging to configure. Consider using CloudTrail data events as an alternative or supplement for comprehensive S3 access logging.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "MEDIUM",
+      "service": "ELB",
+      "resource_arn": "arn:aws:elasticloadbalancing:us-east-1:566161767908:targetgroup/pc4-env-call-inspector-alb-tg/d71bf331a656f9c6",
+      "source": "SecurityHub",
+      "source_id": "ELB.22",
+      "title": "ELB target groups not using encrypted transport (HTTP instead of HTTPS/TLS)",
+      "description": "SecurityHub ELB.21 and ELB.22 FAILED: Target groups (including pc4-env-call-inspector-alb-tg and others) use unencrypted HTTP transport between ALB and backend instances. While TLS may terminate at the ALB, backend traffic is unencrypted within the VPC. This fails PCI-DSS Req 4.2.1 (strong cryptography for data in transit) and HIPAA §164.312(e)(1).",
+      "recommendation": "Configure target groups to use HTTPS or TLS protocol. Install TLS certificates on backend instances (or use ACM for NLB TLS termination). Update target group health check protocol to HTTPS. Test end-to-end encryption from client to backend.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "MEDIUM",
+      "service": "ELB",
+      "resource_arn": "arn:aws:elasticloadbalancing:us-east-1:566161767908:loadbalancer/multiple",
+      "source": "SecurityHub",
+      "source_id": "ELB.6",
+      "title": "9 Load Balancers missing deletion protection",
+      "description": "SecurityHub ELB.6 FAILED on 9 load balancers. Without deletion protection, load balancers could be accidentally or maliciously deleted, causing service outages. Also flagged: ELB.17 (6 load balancers without HTTPS redirect on listeners) — listeners serving HTTP without automatic redirect to HTTPS.",
+      "recommendation": "Enable deletion protection on all production-equivalent load balancers: aws elbv2 modify-load-balancer-attributes --load-balancer-arn <arn> --attributes Key=deletion_protection.enabled,Value=true. Add HTTP-to-HTTPS redirect rules on port 80 listeners.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "MEDIUM",
+      "service": "EC2",
+      "resource_arn": "arn:aws:ec2:us-east-1:566161767908:vpc/multiple",
+      "source": "SecurityHub",
+      "source_id": "EC2.58",
+      "title": "VPCs missing VPC interface endpoints for Systems Manager (SSM/EC2Messages/SSMMessages)",
+      "description": "SecurityHub EC2.58 and EC2.60 FAILED (13 findings combined): VPCs do not have interface endpoints for SSM-related services. Without VPC endpoints, SSM traffic from EC2 instances routes over the internet (through NAT gateway or public IPs), creating an unnecessary exposure path and internet dependency for patch management operations.",
+      "recommendation": "Create VPC interface endpoints for com.amazonaws.us-east-1.ssm, com.amazonaws.us-east-1.ec2messages, and com.amazonaws.us-east-1.ssmmessages in each VPC. This also improves SSM agent connectivity for instances that may be experiencing connection issues.",
+      "jira_ready": true,
+      "comparison": "new"
+    },
+    {
+      "severity": "MEDIUM",
+      "service": "IAM",
+      "resource_arn": "arn:aws:iam::566161767908:root",
+      "source": "IAM",
+      "source_id": "IAM-ROOT-CREDENTIALS",
+      "title": "Root account has console password and was used in June 2024",
+      "description": "IAM credential report shows the root account (arn:aws:iam::566161767908:root) has a console password enabled, was last used 2024-06-06T18:45:56Z, and has MFA active. While MFA is enabled (good), root account usage should be extremely rare and the password last changed matches last use (same day), suggesting credential maintenance activity. Root account access is flagged under CIS AWS Benchmark 1.1, PCI-DSS Req 8.2, SOC2 CC6.3, and ISO-27001 A.9.2.3.",
+      "recommendation": "Disable root account console access if possible. Ensure root is only used for tasks that explicitly require it (e.g., closing the account, changing support plan). Enable root account CloudTrail alerting via CloudWatch Events. Consider AWS Organizations SCP to restrict root usage.",
+      "jira_ready": true,
+      "comparison": "new"
+    }
+  ],
+  "compliance_summary": {
+    "HIPAA": {
+      "status": "GAPS_IDENTIFIED",
+      "failing_controls": [
+        "EBS volumes unencrypted at-rest (§164.312(a)(2)(iv))",
+        "No Macie for PHI detection in S3 (§164.308(a)(1))",
+        "S3 buckets missing access logging (§164.312(b))",
+        "ELB backend traffic unencrypted (§164.312(e)(1))",
+        "SSM documents publicly shareable (§164.312(a)(2)(iv))"
+      ]
+    },
+    "SOC2": {
+      "status": "GAPS_IDENTIFIED",
+      "failing_controls": [
+        "CC6.1 - IMDSv1 enabled on 33 instances (SSRF credential risk)",
+        "CC6.3 - Root account used in June 2024",
+        "CC6.6 - Public IPv4 on instance, default SG allows traffic",
+        "CC6.7 - 87+ unencrypted EBS volumes",
+        "CC7.1 - 5 instances not SSM managed; RDS auto-upgrade disabled",
+        "CC7.2 - S3 access logging missing on 10 buckets"
+      ]
+    },
+    "PCI_DSS": {
+      "status": "GAPS_IDENTIFIED",
+      "failing_controls": [
+        "Req 1.2/1.3 - Default SG open, public IPv4 on instance",
+        "Req 3.5 - 87+ unencrypted EBS volumes",
+        "Req 4.2.1 - ELB backend HTTP (unencrypted in transit)",
+        "Req 6.2 - IMDSv1 SSRF risk on 33 instances",
+        "Req 6.3.3 - RDS minor version upgrades disabled",
+        "Req 8.2 - Root account active with password",
+        "Req 10.2 - S3 access logging missing"
+      ]
+    },
+    "GDPR": {
+      "status": "GAPS_IDENTIFIED",
+      "failing_controls": [
+        "Art. 32 - Unencrypted EBS volumes, HTTP backend transport",
+        "Art. 32 - S3 buckets with no public access block",
+        "Art. 30 - No Macie for personal data discovery"
+      ]
+    },
+    "ISO_27001": {
+      "status": "GAPS_IDENTIFIED",
+      "failing_controls": [
+        "A.9.2.3 - Root account with active password",
+        "A.9.4.1 - Wildcard IAM policy on admin role",
+        "A.10.1.1 - Unencrypted data at rest (EBS, S3)",
+        "A.12.6.1 - CVEs on kernel, SSM agent, Lambda; patching gaps",
+        "A.18.1.3 - No AWS Config enabled for audit trail"
+      ]
+    }
+  },
+  "errors": []
+}
